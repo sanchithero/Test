@@ -1,0 +1,301 @@
+.craftSection {
+  padding: clamp(5rem, 10vw, 8rem) 0;
+  background: linear-gradient(180deg, #111111 0%, #171512 50%, #111111 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  margin-bottom: 3.5rem;
+}
+
+.highlightText {
+  color: #C8860A;
+}
+
+/* Flow Bar (Formula) */
+.flowBarContainer {
+  margin-bottom: 3rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  scrollbar-width: thin;
+}
+
+.flowBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 900px;
+  background: rgba(26, 26, 26, 0.6);
+  padding: 1rem 1.5rem;
+  border-radius: 4px;
+  border: 1px solid rgba(253, 246, 232, 0.08);
+}
+
+.flowNode {
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s ease;
+  flex: 1;
+}
+
+.flowNode:hover {
+  background: rgba(200, 134, 10, 0.08);
+}
+
+.flowNodeActive {
+  background: rgba(200, 134, 10, 0.15) !important;
+  border: 1px solid rgba(200, 134, 10, 0.35);
+}
+
+.nodeBadge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(253, 246, 232, 0.06);
+  border: 1px solid rgba(253, 246, 232, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.flowNodeActive .nodeBadge {
+  background: #C8860A;
+  border-color: #E6A830;
+  box-shadow: 0 0 15px rgba(200, 134, 10, 0.4);
+}
+
+.nodeNum {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #FDF6E8;
+}
+
+.flowNodeActive .nodeNum {
+  color: #111111;
+}
+
+.nodeInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.nodeCode {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #C8860A;
+}
+
+.nodeTitle {
+  font-size: 0.72rem;
+  color: rgba(253, 246, 232, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+.nodeArrow {
+  color: rgba(253, 246, 232, 0.2);
+  display: flex;
+  align-items: center;
+  margin-left: 0.5rem;
+}
+
+/* Showcase Stage Card */
+.stageShowcase {
+  background: rgba(24, 24, 24, 0.85);
+  border: 1px solid rgba(200, 134, 10, 0.25);
+  border-radius: 4px;
+  backdrop-filter: blur(20px);
+  padding: clamp(2rem, 4vw, 3.5rem);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+}
+
+.stageLeftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.stageHeaderRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.stepIndicator {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #C8860A;
+}
+
+.highlightPill {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.7rem;
+  background: rgba(74, 138, 66, 0.2);
+  border: 1px solid rgba(74, 138, 66, 0.4);
+  color: #8FBF88;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+.stageTitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: #FDF6E8;
+  line-height: 1.2;
+}
+
+.stageTagline {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.95rem;
+  color: #E6A830;
+  font-weight: 500;
+}
+
+.stageDesc {
+  font-size: 1rem;
+  color: rgba(253, 246, 232, 0.75);
+  line-height: 1.8;
+}
+
+.navigationRow {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(253, 246, 232, 0.08);
+}
+
+.navBtn {
+  background: none;
+  border: 1px solid rgba(253, 246, 232, 0.2);
+  color: #FDF6E8;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 0.5rem 1rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.navBtn:hover:not(:disabled) {
+  border-color: #C8860A;
+  color: #C8860A;
+}
+
+.navBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.pageCount {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.75rem;
+  color: rgba(253, 246, 232, 0.4);
+}
+
+/* Right Column (Metrics & Specs) */
+.stageRightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.specsTitle {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: rgba(253, 246, 232, 0.5);
+}
+
+.specGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 1rem;
+}
+
+.specCard {
+  background: rgba(17, 17, 17, 0.6);
+  border: 1px solid rgba(253, 246, 232, 0.08);
+  padding: 1.25rem 1rem;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.specVal {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #F5D080;
+}
+
+.specLbl {
+  font-size: 0.72rem;
+  color: rgba(253, 246, 232, 0.5);
+}
+
+.guaranteeBox {
+  margin-top: auto;
+  background: rgba(200, 134, 10, 0.07);
+  border: 1px solid rgba(200, 134, 10, 0.2);
+  padding: 1.25rem;
+  border-radius: 3px;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.guaranteeIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.guaranteeText {
+  font-size: 0.82rem;
+  color: rgba(253, 246, 232, 0.8);
+  line-height: 1.5;
+}
+
+.guaranteeText strong {
+  color: #F5D080;
+}
+
+@media (max-width: 900px) {
+  .stageShowcase {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

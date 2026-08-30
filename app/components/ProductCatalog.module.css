@@ -1,0 +1,750 @@
+.catalogSection {
+  padding: clamp(5rem, 10vw, 8rem) 0;
+  background: #111111;
+  position: relative;
+}
+
+.catalogHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.highlightText {
+  color: #C8860A;
+}
+
+/* Tabs */
+.tabNav {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.tabBtn {
+  background: rgba(26, 26, 26, 0.8);
+  border: 1px solid rgba(253, 246, 232, 0.12);
+  color: rgba(253, 246, 232, 0.7);
+  padding: 0.75rem 1.5rem;
+  border-radius: 3px;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: all 0.3s ease;
+}
+
+.tabBtn:hover {
+  background: rgba(200, 134, 10, 0.12);
+  border-color: rgba(200, 134, 10, 0.3);
+  color: #FDF6E8;
+}
+
+.tabBtnActive {
+  background: #C8860A !important;
+  color: #111111 !important;
+  border-color: #E6A830 !important;
+  box-shadow: 0 4px 20px rgba(200, 134, 10, 0.4);
+}
+
+.tabFlagshipBadge {
+  font-size: 0.58rem;
+  background: #111;
+  color: #F5D080;
+  padding: 0.15rem 0.45rem;
+  border-radius: 2px;
+  letter-spacing: 0.12em;
+}
+
+.tabBtnActive .tabFlagshipBadge {
+  background: #111;
+  color: #E6A830;
+}
+
+/* Feature Showcase Box */
+.featureShowcase {
+  background: rgba(22, 22, 22, 0.85);
+  border: 1px solid rgba(200, 134, 10, 0.3);
+  border-radius: 4px;
+  backdrop-filter: blur(20px);
+  padding: clamp(2rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 3.5rem;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  margin-bottom: 5rem;
+  align-items: center;
+}
+
+.showcaseVisual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottleStage {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.productBottleImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.7));
+}
+
+.glowBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.visualHud {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: rgba(253, 246, 232, 0.5);
+}
+
+.badgeLabel {
+  background: rgba(17, 17, 17, 0.7);
+  padding: 0.3rem 0.7rem;
+  border-radius: 2px;
+  border: 1px solid rgba(253, 246, 232, 0.08);
+}
+
+.showcaseInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.productBadgeRow {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.metaBadge {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #C8860A;
+  background: rgba(200, 134, 10, 0.1);
+  border: 1px solid rgba(200, 134, 10, 0.25);
+  padding: 0.25rem 0.65rem;
+  border-radius: 2px;
+}
+
+.productTitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: #FDF6E8;
+  line-height: 1.15;
+}
+
+.productTagline {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1rem;
+  color: #E6A830;
+  font-weight: 500;
+}
+
+.productDesc {
+  font-size: 0.95rem;
+  color: rgba(253, 246, 232, 0.75);
+  line-height: 1.7;
+}
+
+/* Sensory Tasting Profile */
+.tastingProfileBox {
+  background: rgba(17, 17, 17, 0.7);
+  border: 1px solid rgba(253, 246, 232, 0.08);
+  padding: 1.25rem 1.5rem;
+  border-radius: 3px;
+  margin: 0.5rem 0;
+}
+
+.tastingHeader {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: rgba(253, 246, 232, 0.5);
+  margin-bottom: 1rem;
+}
+
+.profileBars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.profileRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.profileLabelRow {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.72rem;
+  color: #FDF6E8;
+}
+
+.profileScore {
+  color: #C8860A;
+  font-weight: 600;
+}
+
+.meterTrack {
+  width: 100%;
+  height: 4px;
+  background: rgba(253, 246, 232, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.meterFill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+/* Configurator */
+.configurator {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.configLabel {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: rgba(253, 246, 232, 0.5);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.sizeOptions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.sizeBtn {
+  background: rgba(30, 30, 30, 0.8);
+  border: 1px solid rgba(253, 246, 232, 0.12);
+  color: #FDF6E8;
+  padding: 0.65rem 1.25rem;
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  transition: all 0.25s ease;
+  min-width: 90px;
+}
+
+.sizeBtn:hover {
+  border-color: #C8860A;
+}
+
+.sizeBtnActive {
+  background: rgba(200, 134, 10, 0.15) !important;
+  border-color: #C8860A !important;
+}
+
+.sizeText {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.sizePrice {
+  font-size: 0.75rem;
+  color: #C8860A;
+}
+
+.buyRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.qtyControl {
+  display: flex;
+  align-items: center;
+  background: rgba(30, 30, 30, 0.8);
+  border: 1px solid rgba(253, 246, 232, 0.15);
+  border-radius: 2px;
+}
+
+.qtyBtn {
+  background: none;
+  border: none;
+  color: #FDF6E8;
+  width: 38px;
+  height: 44px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.qtyBtn:hover {
+  color: #C8860A;
+}
+
+.qtyVal {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 28px;
+  text-align: center;
+}
+
+.addToCartBtn {
+  flex: 1;
+  min-width: 220px;
+  height: 46px;
+  justify-content: center;
+}
+
+.detailLinkBtn {
+  background: none;
+  border: none;
+  color: rgba(253, 246, 232, 0.6);
+  text-decoration: underline;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.detailLinkBtn:hover {
+  color: #C8860A;
+}
+
+/* 4-Product Grid */
+.gridSection {
+  margin-top: 4rem;
+}
+
+.gridHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(253, 246, 232, 0.08);
+  padding-bottom: 1rem;
+}
+
+.gridTitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.8rem;
+  color: #FDF6E8;
+}
+
+.gridSub {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.75rem;
+  color: rgba(253, 246, 232, 0.5);
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.75rem;
+}
+
+.gridCard {
+  background: rgba(24, 24, 24, 0.7);
+  border: 1px solid rgba(253, 246, 232, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.gridCard:hover {
+  transform: translateY(-6px);
+  border-color: rgba(200, 134, 10, 0.4);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.gridCardFeatured {
+  border-color: rgba(200, 134, 10, 0.35);
+  background: linear-gradient(180deg, rgba(200, 134, 10, 0.06) 0%, rgba(24, 24, 24, 0.9) 100%);
+}
+
+.featuredCornerTag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #C8860A;
+  color: #111;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  z-index: 5;
+}
+
+.cardImageStage {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  position: relative;
+  background: #151515;
+}
+
+.cardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gridCard:hover .cardImg {
+  transform: scale(1.05);
+}
+
+.cardBody {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+.cardCategory {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: #C8860A;
+  font-weight: 700;
+}
+
+.cardName {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  color: #FDF6E8;
+}
+
+.cardTagline {
+  font-size: 0.82rem;
+  color: rgba(253, 246, 232, 0.65);
+  line-height: 1.5;
+  min-height: 40px;
+}
+
+.miniSensory {
+  margin: 0.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.miniLabel {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.65rem;
+  color: rgba(253, 246, 232, 0.5);
+}
+
+.miniTrack {
+  width: 100%;
+  height: 3px;
+  background: rgba(253, 246, 232, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.miniFill {
+  height: 100%;
+  background: #C8860A;
+}
+
+.cardSizes {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0.35rem 0;
+}
+
+.miniSizeBtn {
+  background: rgba(40, 40, 40, 0.8);
+  border: 1px solid rgba(253, 246, 232, 0.1);
+  color: rgba(253, 246, 232, 0.7);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.68rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.miniSizeActive {
+  background: #C8860A;
+  color: #111;
+  border-color: #E6A830;
+  font-weight: 700;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(253, 246, 232, 0.08);
+}
+
+.priceTag {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  display: flex;
+  align-items: baseline;
+}
+
+.currency {
+  font-size: 0.85rem;
+  color: #C8860A;
+}
+
+.amount {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #FDF6E8;
+}
+
+.cardAddBtn {
+  background: rgba(200, 134, 10, 0.15);
+  border: 1px solid rgba(200, 134, 10, 0.3);
+  color: #F5D080;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.45rem 0.9rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cardAddBtn:hover {
+  background: #C8860A;
+  color: #111;
+}
+
+/* Product Detail Modal */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.88);
+  backdrop-filter: blur(16px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.modalContent {
+  background: #181818;
+  border: 1px solid rgba(200, 134, 10, 0.35);
+  border-radius: 4px;
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.modalCloseBtn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  background: none;
+  border: none;
+  color: rgba(253, 246, 232, 0.6);
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.modalCloseBtn:hover {
+  color: #C8860A;
+}
+
+.modalGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2.5rem;
+}
+
+.modalVisual {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.modalImg {
+  width: 100%;
+  border-radius: 4px;
+  object-fit: cover;
+  max-height: 240px;
+}
+
+.modalNutritionCard {
+  background: rgba(10, 10, 10, 0.7);
+  border: 1px solid rgba(253, 246, 232, 0.08);
+  padding: 1.25rem;
+  border-radius: 3px;
+}
+
+.modalNutritionCard h4 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: #C8860A;
+  margin-bottom: 0.35rem;
+}
+
+.servingText {
+  font-size: 0.72rem;
+  color: rgba(253, 246, 232, 0.5);
+  margin-bottom: 0.75rem;
+}
+
+.nutriGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.nutriItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.nutriVal {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #FDF6E8;
+}
+
+.nutriLbl {
+  font-size: 0.68rem;
+  color: rgba(253, 246, 232, 0.5);
+}
+
+.modalDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modalTitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem;
+  color: #FDF6E8;
+}
+
+.modalTagline {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: #E6A830;
+  font-size: 0.95rem;
+}
+
+.modalStory {
+  font-size: 0.9rem;
+  color: rgba(253, 246, 232, 0.75);
+  line-height: 1.65;
+}
+
+.modalSection h4 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: rgba(253, 246, 232, 0.5);
+  margin-bottom: 0.5rem;
+}
+
+.ingredientChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ingredientChip {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.72rem;
+  background: rgba(253, 246, 232, 0.05);
+  border: 1px solid rgba(253, 246, 232, 0.12);
+  padding: 0.3rem 0.6rem;
+  border-radius: 2px;
+  color: #FDF6E8;
+}
+
+.occasionList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: rgba(253, 246, 232, 0.8);
+}
+
+.occasionList li::before {
+  content: '✦ ';
+  color: #C8860A;
+}
+
+.modalFooterActions {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(253, 246, 232, 0.08);
+}
+
+@media (max-width: 850px) {
+  .featureShowcase {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .modalGrid {
+    grid-template-columns: 1fr;
+  }
+}

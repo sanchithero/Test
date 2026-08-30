@@ -1,0 +1,714 @@
+.pageWrapper {
+  min-height: 100vh;
+  background: #111111;
+  color: #FDF6E8;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Sub-header */
+.subHeader {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(17, 17, 17, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(230, 126, 34, 0.25);
+}
+
+.subHeaderInner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.backToAppleBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #FDF6E8;
+  text-decoration: none;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.backToAppleBtn:hover {
+  color: #E67E22;
+  transform: translateX(-2px);
+}
+
+.brandTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.editionTag {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.16em;
+  color: #E67E22;
+  font-weight: 700;
+}
+
+.mangoLogo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.cartBtn {
+  position: relative;
+  background: rgba(230, 126, 34, 0.15);
+  border: 1px solid rgba(230, 126, 34, 0.35);
+  color: #FFFFFF;
+  width: 40px;
+  height: 40px;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cartBtn:hover {
+  background: #E67E22;
+  color: #111;
+}
+
+.cartBadge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #E67E22;
+  color: #111;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main Hero Product Section */
+.heroSection {
+  padding: clamp(3rem, 6vw, 5.5rem) 0 clamp(2rem, 4vw, 3.5rem);
+  background: radial-gradient(circle at 50% 10%, #1e130b 0%, #111111 75%);
+  position: relative;
+}
+
+/* Product Main Grid */
+.productMainGrid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+/* Visual Column */
+.visualCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.bottleShowcaseCard {
+  position: relative;
+  background: radial-gradient(circle at 50% 40%, #26160d 0%, #150c07 100%);
+  border: 1px solid rgba(230, 126, 34, 0.35);
+  border-radius: 6px;
+  padding: 3.5rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 480px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+.sunshineBadge {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #E67E22;
+  color: #111;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 0.35rem 0.75rem;
+  border-radius: 2px;
+  z-index: 10;
+  box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+}
+
+.bottleStage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 360px;
+}
+
+.bottleImg {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  object-position: bottom center;
+  border-radius: 4px;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.85));
+  position: relative;
+  z-index: 2;
+  animation: float 3s ease-in-out infinite;
+}
+
+.glowBackdrop {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 126, 34, 0.3) 0%, transparent 70%);
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+.specsFootnote {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.62rem;
+  color: rgba(253, 246, 232, 0.5);
+  letter-spacing: 0.12em;
+  margin-top: 1.25rem;
+  text-align: center;
+  z-index: 5;
+}
+
+.coldGuaranteeBox {
+  background: rgba(230, 126, 34, 0.08);
+  border: 1px solid rgba(230, 126, 34, 0.22);
+  padding: 1.25rem;
+  border-radius: 4px;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.guaranteeIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.guaranteeInfo h4 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  color: #F39C12;
+  margin-bottom: 0.2rem;
+}
+
+.guaranteeInfo p {
+  font-size: 0.8rem;
+  color: rgba(253, 246, 232, 0.7);
+  line-height: 1.5;
+}
+
+/* Info Column */
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.productHeading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  color: #FDF6E8;
+  line-height: 1.12;
+}
+
+.productTagline {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #E67E22;
+}
+
+.priceStrip {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0.25rem 0;
+}
+
+.priceWrapper {
+  display: flex;
+  align-items: baseline;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.currencySymbol {
+  font-size: 1.5rem;
+  color: #E67E22;
+  font-weight: 700;
+}
+
+.priceAmount {
+  font-size: 2.5rem;
+  color: #FDF6E8;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.priceDetail {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: rgba(253, 246, 232, 0.6);
+}
+
+.productDesc {
+  font-size: 0.95rem;
+  color: rgba(253, 246, 232, 0.78);
+  line-height: 1.7;
+}
+
+/* 4 Feature Pills Grid */
+.featurePillsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin: 0.5rem 0;
+}
+
+.featurePill {
+  background: rgba(26, 26, 26, 0.8);
+  border: 1px solid rgba(253, 246, 232, 0.08);
+  padding: 0.75rem 1rem;
+  border-radius: 3px;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.featurePill strong {
+  display: block;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: #FDF6E8;
+}
+
+.featurePill span {
+  font-size: 0.68rem;
+  color: rgba(253, 246, 232, 0.5);
+}
+
+/* Pack Selector */
+.packSelectorSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.packSectionLabel {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: rgba(253, 246, 232, 0.5);
+}
+
+.packOptionsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.packOptionCard {
+  background: rgba(30, 30, 30, 0.85);
+  border: 1px solid rgba(253, 246, 232, 0.12);
+  color: #FDF6E8;
+  padding: 0.85rem 1rem;
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  transition: all 0.25s ease;
+  text-align: left;
+}
+
+.packOptionCard:hover {
+  border-color: #E67E22;
+}
+
+.packOptionActive {
+  background: rgba(230, 126, 34, 0.15) !important;
+  border-color: #E67E22 !important;
+  box-shadow: 0 4px 20px rgba(230, 126, 34, 0.2);
+}
+
+.packCardTag {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.58rem;
+  color: #E67E22;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.packCardTitle {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.82rem;
+  color: #FDF6E8;
+}
+
+.packCardPrice {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #F39C12;
+}
+
+.packCardDesc {
+  font-size: 0.68rem;
+  color: rgba(253, 246, 232, 0.5);
+  line-height: 1.35;
+}
+
+/* Purchase Action Row */
+.purchaseActionRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.quantityPicker {
+  display: flex;
+  align-items: center;
+  background: rgba(30, 30, 30, 0.85);
+  border: 1px solid rgba(253, 246, 232, 0.15);
+  border-radius: 2px;
+}
+
+.quantityPicker button {
+  background: none;
+  border: none;
+  color: #FDF6E8;
+  width: 36px;
+  height: 46px;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.quantityPicker button:hover {
+  color: #E67E22;
+}
+
+.quantityPicker span {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 28px;
+  text-align: center;
+}
+
+.addToCartBtn {
+  flex: 1;
+  background: #E67E22 !important;
+  height: 46px;
+  justify-content: center;
+}
+
+.addToCartBtn:hover {
+  box-shadow: 0 12px 35px rgba(230, 126, 34, 0.45) !important;
+}
+
+/* Processing Specs Card */
+.processingSpecsCard {
+  background: rgba(22, 22, 22, 0.8);
+  border: 1px solid rgba(253, 246, 232, 0.08);
+  padding: 1.25rem 1.5rem;
+  border-radius: 3px;
+  margin-top: 0.5rem;
+}
+
+.processingSpecsCard h4 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: #E67E22;
+  margin-bottom: 0.75rem;
+}
+
+.specsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.specCheckItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: rgba(253, 246, 232, 0.8);
+}
+
+.specCheckItem strong {
+  color: #FDF6E8;
+}
+
+/* Key Stats Section */
+.statsSection {
+  padding: 2rem 0;
+  background: #111111;
+}
+
+.statsStrip {
+  background: rgba(22, 22, 22, 0.9);
+  border: 1px solid rgba(230, 126, 34, 0.25);
+  border-radius: 4px;
+  padding: 1.75rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.statBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.statVal {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: #E67E22;
+  line-height: 1;
+}
+
+.statLbl {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #FDF6E8;
+}
+
+.statSub {
+  font-size: 0.72rem;
+  color: rgba(253, 246, 232, 0.6);
+}
+
+/* Story / Craft Section */
+.craftSection {
+  padding: clamp(4rem, 8vw, 6.5rem) 0;
+  background: linear-gradient(180deg, #111111 0%, #1a1007 50%, #111111 100%);
+  border-top: 1px solid rgba(253, 246, 232, 0.08);
+}
+
+.craftHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  margin-bottom: 3.5rem;
+}
+
+.craftGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.craftCard {
+  background: rgba(24, 24, 24, 0.85);
+  border: 1px solid rgba(230, 126, 34, 0.25);
+  border-radius: 4px;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.cardStep {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #E67E22;
+}
+
+.craftCard h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.8rem;
+  color: #FDF6E8;
+}
+
+.craftCard p {
+  font-size: 0.92rem;
+  color: rgba(253, 246, 232, 0.75);
+  line-height: 1.7;
+}
+
+.craftPoints {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(253, 246, 232, 0.08);
+  font-size: 0.82rem;
+  color: rgba(253, 246, 232, 0.7);
+}
+
+.craftPoints li::before {
+  content: '✦ ';
+  color: #E67E22;
+}
+
+/* Bottom CTA Banner */
+.bottomCtaBanner {
+  padding: clamp(4rem, 8vw, 6.5rem) 0;
+  background: #0d0d0d;
+  border-top: 1px solid rgba(253, 246, 232, 0.08);
+}
+
+.ctaBannerCard {
+  background: linear-gradient(135deg, rgba(200, 134, 10, 0.15) 0%, rgba(26, 26, 26, 0.9) 100%);
+  border: 1px solid rgba(200, 134, 10, 0.35);
+  border-radius: 6px;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.5rem;
+  align-items: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+}
+
+.ctaContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ctaEyebrow {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #C8860A;
+}
+
+.ctaTitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  color: #FDF6E8;
+  line-height: 1.2;
+}
+
+.ctaSub {
+  font-size: 0.92rem;
+  color: rgba(253, 246, 232, 0.75);
+  line-height: 1.65;
+}
+
+.ctaActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.applePreviewBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.appleBadgeInner {
+  background: rgba(17, 17, 17, 0.85);
+  border: 1px solid rgba(200, 134, 10, 0.3);
+  padding: 2rem 2.5rem;
+  border-radius: 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.appleBadgeTag {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #C8860A;
+}
+
+.appleBadgeInner h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.5rem;
+  color: #FDF6E8;
+}
+
+.appleBadgeInner p {
+  font-size: 0.78rem;
+  color: rgba(253, 246, 232, 0.6);
+}
+
+@media (max-width: 900px) {
+  .productMainGrid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .statsStrip {
+    grid-template-columns: 1fr 1fr;
+  }
+  .craftGrid {
+    grid-template-columns: 1fr;
+  }
+  .ctaBannerCard {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .statsStrip {
+    grid-template-columns: 1fr;
+  }
+  .featurePillsGrid {
+    grid-template-columns: 1fr;
+  }
+}

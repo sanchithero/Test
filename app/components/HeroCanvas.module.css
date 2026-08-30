@@ -1,0 +1,424 @@
+.scrollWrapper {
+  position: relative;
+  height: 340vh; /* gives ample scroll runway for all 240 frames */
+  background: #111111;
+}
+
+.stickyCanvasContainer {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #1e1a14 0%, #0d0d0d 100%);
+}
+
+.canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ambientGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(200, 134, 10, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Loader */
+.loaderBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.94);
+  backdrop-filter: blur(16px);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.loaderSpinner {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pulseOrb {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #E6A830 0%, #8B1A1A 100%);
+  box-shadow: 0 0 35px rgba(200, 134, 10, 0.6);
+  animation: float 2.5s ease-in-out infinite alternate;
+}
+
+.loaderText {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #FDF6E8;
+  opacity: 0.85;
+}
+
+.progressBarWrapper {
+  width: 240px;
+  height: 3px;
+  background: rgba(253, 246, 232, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  background: linear-gradient(90deg, #8B1A1A, #C8860A, #4A8A42);
+  transition: width 0.2s ease-out;
+}
+
+.loaderPercent {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.75rem;
+  color: #C8860A;
+  font-weight: 600;
+}
+
+/* Top HUD */
+.topHud {
+  position: absolute;
+  top: 95px;
+  left: clamp(1.5rem, 5vw, 4rem);
+  right: clamp(1.5rem, 5vw, 4rem);
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  color: rgba(253, 246, 232, 0.6);
+}
+
+.liveBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(26, 26, 26, 0.6);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 134, 10, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4A8A42;
+  box-shadow: 0 0 8px #4A8A42;
+  animation: pulse-ring 2s infinite;
+}
+
+.originTag {
+  background: rgba(26, 26, 26, 0.6);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 246, 232, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+/* Stage Overlays */
+.stageOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(1.5rem, 6vw, 5rem);
+}
+
+.heroContent {
+  text-align: center;
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.heroHeadline {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #FDF6E8;
+  letter-spacing: -0.02em;
+}
+
+.gradientText {
+  background: linear-gradient(135deg, #F5D080 0%, #E6A830 50%, #C8860A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.heroSub {
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  color: rgba(253, 246, 232, 0.8);
+  max-width: 580px;
+  line-height: 1.7;
+}
+
+.ctaGroup {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.scrollIndicator {
+  position: absolute;
+  bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  opacity: 0.75;
+}
+
+.mouseIcon {
+  width: 22px;
+  height: 36px;
+  border: 1.5px solid rgba(253, 246, 232, 0.5);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.wheel {
+  width: 3px;
+  height: 6px;
+  background: #C8860A;
+  border-radius: 2px;
+  animation: float 1.5s ease-in-out infinite;
+}
+
+.scrollText {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: rgba(253, 246, 232, 0.6);
+}
+
+/* Feature cards positioning */
+.stageLeft {
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.stageRight {
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.featureCard {
+  max-width: 400px;
+  background: rgba(20, 20, 20, 0.85);
+  border: 1px solid rgba(200, 134, 10, 0.25);
+  padding: 2rem;
+  border-radius: 4px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.cardNumber {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #C8860A;
+}
+
+.cardTitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #FDF6E8;
+  line-height: 1.2;
+}
+
+.cardText {
+  font-size: 0.95rem;
+  color: rgba(253, 246, 232, 0.75);
+  line-height: 1.65;
+}
+
+.cardMetrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(253, 246, 232, 0.1);
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.metricVal {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #F5D080;
+}
+
+.metricLbl {
+  font-size: 0.72rem;
+  color: rgba(253, 246, 232, 0.55);
+}
+
+.flavorTags {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-top: 0.5rem;
+}
+
+.flavorPill {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.72rem;
+  background: rgba(45, 90, 39, 0.35);
+  border: 1px solid rgba(74, 138, 66, 0.4);
+  padding: 0.35rem 0.75rem;
+  border-radius: 2px;
+  color: #8FBF88;
+}
+
+/* Stage Bottom */
+.stageBottom {
+  justify-content: flex-end;
+  padding-bottom: clamp(2.5rem, 6vh, 5rem);
+}
+
+.finalBox {
+  max-width: 580px;
+  width: 100%;
+  background: rgba(17, 17, 17, 0.88);
+  border: 1px solid rgba(200, 134, 10, 0.35);
+  padding: 1.75rem 2.25rem;
+  border-radius: 4px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+}
+
+.flagshipHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.goldBadge {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #C8860A;
+}
+
+.finalTitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #FDF6E8;
+}
+
+.finalSub {
+  font-size: 0.82rem;
+  color: rgba(253, 246, 232, 0.65);
+}
+
+/* Timeline HUD */
+.timelineHud {
+  position: absolute;
+  right: clamp(1rem, 3vw, 2.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.timelineTrack {
+  width: 2px;
+  height: 140px;
+  background: rgba(253, 246, 232, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+  transform-origin: top;
+}
+
+.timelineBar {
+  width: 100%;
+  height: 100%;
+  background: #C8860A;
+  transform-origin: top;
+}
+
+.frameCounter {
+  writing-mode: vertical-rl;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  color: rgba(253, 246, 232, 0.45);
+}
+
+@media (max-width: 768px) {
+  .topHud { display: none; }
+  .timelineHud { display: none; }
+  .featureCard {
+    max-width: 100%;
+    padding: 1.25rem;
+  }
+  .stageLeft, .stageRight {
+    align-items: center;
+    padding: 0 1.25rem;
+  }
+  .finalBox {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+  }
+}
